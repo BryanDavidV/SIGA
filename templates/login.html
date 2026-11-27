@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGA - Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>SIGA</h1>
+        <p class="subtitulo">Sistema Integrado de Gerenciamento do Alojamento</p>
+
+        {% if erro %}
+        <div class="erro">{{ erro }}</div>
+        {% endif %}
+
+        <form action="/login" method="post">
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="admin@siga.local" required>
+            </div>
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="••••••••" required>
+            </div>
+            <button type="submit">Entrar</button>
+        </form>
+        <p style="margin-top: 20px; text-align: center; font-size: 13px; color: #666;">
+            Admin padrão: admin@siga.local / admin123
+        </p>
+    </div>
+</body>
+</html>

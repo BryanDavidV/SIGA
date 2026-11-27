@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGA - Quartos</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SIGA <span>|</span> Sistema de Alojamento</div>
+        <div class="usuario">
+            Olá, {{ usuario.nome }}
+            <a href="/logout">Sair</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="menu">
+            <a href="/">Dashboard</a>
+            <a href="/quartos" class="ativo">Quartos</a>
+            <a href="/estudantes">Estudantes</a>
+            <a href="/reservas">Reservas</a>
+            <a href="/ocorrencias">Ocorrências</a>
+            <a href="/historico">Histórico</a>
+        </nav>
+
+        <main class="conteudo">
+            <h1>Quartos</h1>
+            <p class="subtitulo">Cadastro e status das unidades de alojamento</p>
+
+            {% if usuario.tipo == "admin" %}
+            <div class="secao">
+                <h2>Novo Quarto</h2>
+                <form action="/quartos/cadastrar" method="post">
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="numero">Número</label>
+                            <input type="text" id="numero" name="numero" required placeholder="Ex: 12">
+                        </div>
+                        <div class="campo">
+                            <label for="bloco">Bloco</label>
+                            <input type="text" id="bloco" name="bloco" required placeholder="Ex: Masculino / Feminino / A">
+                        </div>
+                        <div class="campo">
+                            <label for="capacidade">Capacidade</label>
+                            <input type="number" id="capacidade" name="capacidade" min="1" value="1" required>
+                        </div>
+                        <div class="campo">
+                            <label for="tipo">Tipo</label>
+                            <select id="tipo" name="tipo">
+                                <option value="compartilhado">Compartilhado</option>
+                                <option value="individual">Individual</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="status">Status</label>
+                            <select id="status" name="status">
+                                <option value="livre">Livre</option>
+                                <option value="ocupado">Ocupado</option>
+                                <option value="manutencao">Manutenção</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit">Cadastrar Quarto</button>
+                </form>
+            </div>
+            {% endif %}
+
+            <div class="secao">
+                <h2>Lista de Quartos ({{ quartos|length }})</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Número</th>
+                            <th>Bloco</th>
+                            <th>Capacidade</th>
+                            <th>Tipo</th>
+                            <th>Status</th>
+                            {% if usuario.tipo == "admin" %}<th>Ações</th>{% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for q in quartos %}
+                        <tr>
+                            <td>{{ q.numero }}</td>
+                            <td>{{ q.bloco }}</td>
+                            <td>{{ q.capacidade }}</td>
+                            <td>{{ q.tipo }}</td>
+                            <td><span class="status {{ q.status }}">{{ q.status|capitalize }}</span></td>
+                            {% if usuario.tipo == "admin" %}
+                            <td class="acoes">
+                                <a href="/quartos/editar/{{ q.id }}">Editar</a>
+                                <a href="/quartos/excluir/{{ q.id }}" onclick="return confirm('Excluir este quarto?')">Excluir</a>
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% else %}
+                        <tr><td class="vazio" colspan="6">Nenhum quarto cadastrado.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <footer>SIGA - Sistema Integrado de Gerenciamento do Alojamento</footer>
+</body>
+</html>
