@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGA - Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SIGA <span>|</span> Sistema de Alojamento</div>
+        <div class="usuario">
+            Usuário: {{ usuario.nome }}
+            <a href="/logout">Sair</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="menu">
+            <a href="/" class="ativo">Dashboard</a>
+            <a href="/quartos">Quartos</a>
+            <a href="/estudantes">Estudantes</a>
+            <a href="/reservas">Reservas</a>
+            <a href="/ocorrencias">Ocorrências</a>
+            <a href="/historico">Histórico</a>
+        </nav>
+
+        <main class="conteudo">
+            <h1>Dashboard</h1>
+            <p class="subtitulo">Visão geral do alojamento estudantil</p>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="titulo">Total de Quartos</div>
+                    <div class="numero">{{ total_quartos }}</div>
+                </div>
+                <div class="card verde">
+                    <div class="titulo">Quartos Livres</div>
+                    <div class="numero">{{ quartos_livres }}</div>
+                </div>
+                <div class="card vermelho">
+                    <div class="titulo">Quartos Ocupados</div>
+                    <div class="numero">{{ quartos_ocupados }}</div>
+                </div>
+                <div class="card amarelo">
+                    <div class="titulo">Em Manutenção</div>
+                    <div class="numero">{{ quartos_manutencao }}</div>
+                </div>
+            </div>
+
+            <div class="secao">
+                <h2>Situação dos Quartos</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Número</th>
+                            <th>Bloco</th>
+                            <th>Capacidade</th>
+                            <th>Tipo</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for q in quartos %}
+                        <tr>
+                            <td>{{ q.numero }}</td>
+                            <td>{{ q.bloco }}</td>
+                            <td>{{ q.capacidade }}</td>
+                            <td>{{ q.tipo }}</td>
+                            <td><span class="status {{ q.status }}">{{ q.status|capitalize }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td class="vazio" colspan="5">Nenhum quarto cadastrado.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="secao">
+                <h2>Reservas Ativas</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Estudante</th>
+                            <th>Matrícula</th>
+                            <th>Quarto</th>
+                            <th>Data Início</th>
+                            <th>Data Fim</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in reservas_ativas %}
+                        <tr>
+                            <td>{{ r.estudante.usuario.nome if r.estudante and r.estudante.usuario else "-" }}</td>
+                            <td>{{ r.estudante.matricula if r.estudante else "-" }}</td>
+                            <td>{{ r.quarto.numero if r.quarto else "-" }} ({{ r.quarto.bloco if r.quarto else "" }})</td>
+                            <td>{{ r.data_inicio.strftime("%d/%m/%Y") }}</td>
+                            <td>{{ r.data_fim.strftime("%d/%m/%Y") if r.data_fim else "-" }}</td>
+                            <td><span class="status ativa">Ativa</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td class="vazio" colspan="6">Nenhuma reserva ativa.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="secao">
+                <h2>Ocorrências Abertas</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Quarto</th>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for o in ocorrencias_abertas %}
+                        <tr>
+                            <td>{{ o.data.strftime("%d/%m/%Y") }}</td>
+                            <td>{{ o.quarto.numero if o.quarto else "-" }}</td>
+                            <td>{{ o.tipo|capitalize }}</td>
+                            <td>{{ o.descricao }}</td>
+                            <td><span class="status aberta">Aberta</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td class="vazio" colspan="5">Nenhuma ocorrência aberta.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        SIGA - Sistema Integrado de Gerenciamento do Alojamento
+    </footer>
+</body>
+</html>
