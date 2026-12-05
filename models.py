@@ -1,4 +1,5 @@
 from datetime import date
+from typing import Union
 
 from sqlmodel import Field, SQLModel, Relationship
 
@@ -11,8 +12,8 @@ class Usuario(SQLModel, table=True):
     tipo: str = Field(default="estudante", index=True)
     status: str = Field(default="ativo")
 
-    estudante: "Estudante" = Relationship(back_populates="usuario")
-    administrador: "Administrador" = Relationship(back_populates="usuario")
+    estudante: Union["Estudante", None] = Relationship(back_populates="usuario")
+    administrador: Union["Administrador", None] = Relationship(back_populates="usuario")
     ocorrencias: list["Ocorrencia"] = Relationship(back_populates="usuario")
 
 
@@ -21,7 +22,7 @@ class Administrador(SQLModel, table=True):
     cargo: str = Field(default="Administrador")
     id_usuario: int = Field(foreign_key="usuario.id", unique=True)
 
-    usuario: "Usuario" = Relationship(back_populates="administrador")
+    usuario: Usuario | None = Relationship(back_populates="administrador")
 
 
 class Estudante(SQLModel, table=True):
@@ -32,14 +33,14 @@ class Estudante(SQLModel, table=True):
     telefone: str = Field(default="")
     id_usuario: int = Field(foreign_key="usuario.id", unique=True)
 
-    usuario: "Usuario" = Relationship(back_populates="estudante")
+    usuario: Usuario | None = Relationship(back_populates="estudante")
     reservas: list["Reserva"] = Relationship(back_populates="estudante")
 
 
 class Quarto(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     numero: str = Field(index=True)
-    bloco: str = Field(index=True)
+    sala: str = Field(index=True)
     capacidade: int = Field(default=1, ge=1)
     tipo: str = Field(default="compartilhado")
     status: str = Field(default="livre", index=True)
@@ -56,8 +57,8 @@ class Reserva(SQLModel, table=True):
     id_estudante: int = Field(foreign_key="estudante.id")
     id_quarto: int = Field(foreign_key="quarto.id")
 
-    estudante: "Estudante" = Relationship(back_populates="reservas")
-    quarto: "Quarto" = Relationship(back_populates="reservas")
+    estudante: Estudante | None = Relationship(back_populates="reservas")
+    quarto: Quarto | None = Relationship(back_populates="reservas")
 
 
 class Ocorrencia(SQLModel, table=True):
@@ -69,5 +70,5 @@ class Ocorrencia(SQLModel, table=True):
     id_usuario: int = Field(foreign_key="usuario.id")
     id_quarto: int | None = Field(default=None, foreign_key="quarto.id")
 
-    usuario: "Usuario" = Relationship(back_populates="ocorrencias")
-    quarto: "Quarto" = Relationship(back_populates="ocorrencias")
+    usuario: Usuario | None = Relationship(back_populates="ocorrencias")
+    quarto: Quarto | None = Relationship(back_populates="ocorrencias")
