@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGA - Editar Usuário</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SIGA <span>|</span> Sistema de Alojamento</div>
+        <div class="usuario">
+            Olá, {{ usuario.nome }}
+            <a href="/logout">Sair</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="menu">
+            <a href="/">Dashboard</a>
+            <a href="/quartos">Quartos</a>
+            <a href="/estudantes">Estudantes</a>
+            <a href="/reservas">Reservas</a>
+            <a href="/ocorrencias">Ocorrências</a>
+            <a href="/historico">Histórico</a>
+            {% if usuario.tipo == "admin" %}<a href="/admins" class="ativo">Admins</a>{% endif %}
+        </nav>
+
+        <main class="conteudo">
+            <h1>Editar Usuário</h1>
+            <p class="subtitulo">Altere os dados do administrador</p>
+
+            <div class="secao">
+                <form action="/usuarios/editar/{{ alvo.id }}" method="post">
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" value="{{ alvo.nome }}" required>
+                        </div>
+                        <div class="campo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" value="{{ alvo.email }}" {% if alvo.email == email_admin_padrao %}readonly{% endif %} required>
+                        </div>
+                        <div class="campo">
+                            <label for="cargo">Cargo</label>
+                            <input type="text" id="cargo" name="cargo" value="{{ alvo.administrador.cargo if alvo.administrador else 'Administrador' }}">
+                        </div>
+                        <div class="campo">
+                            <label for="nova_senha">Nova senha (opcional)</label>
+                            <input type="password" id="nova_senha" name="nova_senha" placeholder="Deixe em branco para manter">
+                        </div>
+                        <div class="campo">
+                            <label for="status">Status</label>
+                            <select id="status" name="status">
+                                <option value="ativo" {% if alvo.status == "ativo" %}selected{% endif %}>Ativo</option>
+                                <option value="inativo" {% if alvo.status == "inativo" %}selected{% endif %}>Inativo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit">Salvar Alterações</button>
+                    <a href="/admins" class="btn btn-secundario" style="margin-left: 10px; display: inline-block; text-decoration: none;">Cancelar</a>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <footer>SIGA - Sistema Integrado de Gerenciamento do Alojamento</footer>
+</body>
+</html>

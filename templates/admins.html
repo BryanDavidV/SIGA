@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGA - Admins</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SIGA <span>|</span> Sistema de Alojamento</div>
+        <div class="usuario">
+            Olá, {{ usuario.nome }}
+            <a href="/logout">Sair</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="menu">
+            <a href="/">Dashboard</a>
+            <a href="/quartos">Quartos</a>
+            <a href="/estudantes">Estudantes</a>
+            <a href="/reservas">Reservas</a>
+            <a href="/ocorrencias">Ocorrências</a>
+            <a href="/historico">Histórico</a>
+            {% if usuario.tipo == "admin" %}<a href="/admins" class="ativo">Admins</a>{% endif %}
+        </nav>
+
+        <main class="conteudo">
+            <h1>Admins</h1>
+            <p class="subtitulo">Cadastro e gerenciamento dos administradores do sistema</p>
+
+            <div class="secao">
+                <h2>Novo Admin</h2>
+                <form action="/admins/cadastrar" method="post">
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" required placeholder="Nome completo">
+                        </div>
+                        <div class="campo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required placeholder="email@exemplo.com">
+                        </div>
+                        <div class="campo">
+                            <label for="senha">Senha</label>
+                            <input type="password" id="senha" name="senha" required placeholder="Senha de acesso">
+                        </div>
+                        <div class="campo">
+                            <label for="cargo">Cargo</label>
+                            <input type="text" id="cargo" name="cargo" value="Administrador" placeholder="Ex: Coordenador">
+                        </div>
+                    </div>
+                    <button type="submit">Cadastrar Admin</button>
+                </form>
+            </div>
+
+            <div class="secao">
+                <h2>Lista de Admins ({{ admins|length }})</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Cargo</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in admins %}
+                        <tr>
+                            <td>{{ a.nome }}</td>
+                            <td>{{ a.email }}</td>
+                            <td>{{ a.administrador.cargo if a.administrador else "-" }}</td>
+                            <td><span class="status {{ a.status }}">{{ a.status|capitalize }}</span></td>
+                            <td class="acoes">
+                                <details class="menu-acoes">
+                                    <summary class="circulo" title="Ações"></summary>
+                                    <div class="opcoes">
+                                        <a class="btn-editar" href="/usuarios/editar/{{ a.id }}">Editar</a>
+                                    </div>
+                                </details>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td class="vazio" colspan="5">Nenhum admin cadastrado.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <footer>SIGA - Sistema Integrado de Gerenciamento do Alojamento</footer>
+</body>
+</html>
