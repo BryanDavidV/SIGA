@@ -10,7 +10,7 @@
     <header>
         <div class="logo">SIGA <span>|</span> Sistema de Alojamento</div>
         <div class="usuario">
-            Usuário: {{ usuario.nome }}
+            Olá, {{ usuario.nome }}
             <a href="/logout">Sair</a>
         </div>
     </header>
@@ -23,6 +23,7 @@
             <a href="/reservas">Reservas</a>
             <a href="/ocorrencias">Ocorrências</a>
             <a href="/historico">Histórico</a>
+            {% if usuario.tipo == "admin" %}<a href="/admins">Admins</a>{% endif %}
         </nav>
 
         <main class="conteudo">
@@ -54,7 +55,7 @@
                     <thead>
                         <tr>
                             <th>Número</th>
-                            <th>Bloco</th>
+                            <th>Sala</th>
                             <th>Capacidade</th>
                             <th>Tipo</th>
                             <th>Status</th>
@@ -64,7 +65,7 @@
                         {% for q in quartos %}
                         <tr>
                             <td>{{ q.numero }}</td>
-                            <td>{{ q.bloco }}</td>
+                            <td>{{ q.sala }}</td>
                             <td>{{ q.capacidade }}</td>
                             <td>{{ q.tipo }}</td>
                             <td><span class="status {{ q.status }}">{{ q.status|capitalize }}</span></td>
@@ -94,7 +95,7 @@
                         <tr>
                             <td>{{ r.estudante.usuario.nome if r.estudante and r.estudante.usuario else "-" }}</td>
                             <td>{{ r.estudante.matricula if r.estudante else "-" }}</td>
-                            <td>{{ r.quarto.numero if r.quarto else "-" }} ({{ r.quarto.bloco if r.quarto else "" }})</td>
+                            <td>{{ r.quarto.numero if r.quarto else "-" }} ({{ r.quarto.sala if r.quarto else "" }})</td>
                             <td>{{ r.data_inicio.strftime("%d/%m/%Y") }}</td>
                             <td>{{ r.data_fim.strftime("%d/%m/%Y") if r.data_fim else "-" }}</td>
                             <td><span class="status ativa">Ativa</span></td>

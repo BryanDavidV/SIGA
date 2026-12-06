@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGA - Histórico</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SIGA <span>|</span> Sistema de Alojamento</div>
+        <div class="usuario">
+            Olá, {{ usuario.nome }}
+            <a href="/logout">Sair</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="menu">
+            <a href="/">Dashboard</a>
+            <a href="/quartos">Quartos</a>
+            <a href="/estudantes">Estudantes</a>
+            <a href="/reservas">Reservas</a>
+            <a href="/ocorrencias">Ocorrências</a>
+            <a href="/historico" class="ativo">Histórico</a>
+            {% if usuario.tipo == "admin" %}<a href="/admins">Admins</a>{% endif %}
+        </nav>
+
+        <main class="conteudo">
+            <h1>Histórico</h1>
+            <p class="subtitulo">Consulta completa de reservas e ocorrências</p>
+
+            <div class="secao">
+                <h2>Todas as Reservas</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Estudante</th>
+                            <th>Matrícula</th>
+                            <th>Quarto</th>
+                            <th>Data Início</th>
+                            <th>Data Fim</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in reservas %}
+                        <tr>
+                            <td>{{ r.estudante.usuario.nome if r.estudante and r.estudante.usuario else "-" }}</td>
+                            <td>{{ r.estudante.matricula if r.estudante else "-" }}</td>
+                            <td>{{ r.quarto.numero if r.quarto else "-" }} ({{ r.quarto.sala if r.quarto else "" }})</td>
+                            <td>{{ r.data_inicio.strftime("%d/%m/%Y") }}</td>
+                            <td>{{ r.data_fim.strftime("%d/%m/%Y") if r.data_fim else "-" }}</td>
+                            <td><span class="status {{ r.status }}">{{ r.status|capitalize }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td class="vazio" colspan="6">Nenhuma reserva no histórico.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="secao">
+                <h2>Todas as Ocorrências</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Quarto</th>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                            <th>Registrado por</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for o in ocorrencias %}
+                        <tr>
+                            <td>{{ o.data.strftime("%d/%m/%Y") }}</td>
+                            <td>{{ o.quarto.numero if o.quarto else "-" }}</td>
+                            <td>{{ o.tipo|capitalize }}</td>
+                            <td>{{ o.descricao }}</td>
+                            <td>{{ o.usuario.nome if o.usuario else "-" }}</td>
+                            <td><span class="status {{ o.status }}">{{ o.status|capitalize }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td class="vazio" colspan="6">Nenhuma ocorrência no histórico.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <footer>SIGA - Sistema Integrado de Gerenciamento do Alojamento</footer>
+</body>
+</html>

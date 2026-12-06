@@ -23,6 +23,7 @@
             <a href="/reservas">Reservas</a>
             <a href="/ocorrencias">Ocorrências</a>
             <a href="/historico">Histórico</a>
+            {% if usuario.tipo == "admin" %}<a href="/admins">Admins</a>{% endif %}
         </nav>
 
         <main class="conteudo">
@@ -39,8 +40,8 @@
                             <input type="text" id="numero" name="numero" required placeholder="Ex: 12">
                         </div>
                         <div class="campo">
-                            <label for="bloco">Bloco</label>
-                            <input type="text" id="bloco" name="bloco" required placeholder="Ex: Masculino / Feminino / A">
+                            <label for="sala">Sala</label>
+                            <input type="text" id="sala" name="sala" required placeholder="Ex: Masculino / Feminino / A">
                         </div>
                         <div class="campo">
                             <label for="capacidade">Capacidade</label>
@@ -73,7 +74,7 @@
                     <thead>
                         <tr>
                             <th>Número</th>
-                            <th>Bloco</th>
+                            <th>Sala</th>
                             <th>Capacidade</th>
                             <th>Tipo</th>
                             <th>Status</th>
@@ -84,7 +85,7 @@
                         {% for q in quartos %}
                         <tr>
                             <td>{{ q.numero }}</td>
-                            <td>{{ q.bloco }}</td>
+                            <td>{{ q.sala }}</td>
                             <td>{{ q.capacidade }}</td>
                             <td>{{ q.tipo }}</td>
                             <td><span class="status {{ q.status }}">{{ q.status|capitalize }}</span></td>

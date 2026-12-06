@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGA - Ocorrências</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SIGA <span>|</span> Sistema de Alojamento</div>
+        <div class="usuario">
+            Olá, {{ usuario.nome }}
+            <a href="/logout">Sair</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="menu">
+            <a href="/">Dashboard</a>
+            <a href="/quartos">Quartos</a>
+            <a href="/estudantes">Estudantes</a>
+            <a href="/reservas">Reservas</a>
+            <a href="/ocorrencias" class="ativo">Ocorrências</a>
+            <a href="/historico">Histórico</a>
+            {% if usuario.tipo == "admin" %}<a href="/admins">Admins</a>{% endif %}
+        </nav>
+
+        <main class="conteudo">
+            <h1>Ocorrências</h1>
+            <p class="subtitulo">Registrar e acompanhar problemas de manutenção ou comportamento</p>
+
+            <div class="secao">
+                <h2>Nova Ocorrência</h2>
+                <form action="/ocorrencias/cadastrar" method="post">
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="descricao">Descrição</label>
+                            <input type="text" id="descricao" name="descricao" required placeholder="Descreva o problema">
+                        </div>
+                        <div class="campo">
+                            <label for="tipo">Tipo</label>
+                            <select id="tipo" name="tipo">
+                                <option value="manutencao">Manutenção</option>
+                                <option value="comportamento">Comportamento</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="id_quarto">Quarto (opcional)</label>
+                            <select id="id_quarto" name="id_quarto">
+                                <option value="">Nenhum</option>
+                                {% for q in quartos %}
+                                <option value="{{ q.id }}">{{ q.numero }} - {{ q.sala }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="data">Data</label>
+                            <input type="date" id="data" name="data" value="{{ data_hoje }}" required>
+                        </div>
+                    </div>
+                    <button type="submit">Registrar Ocorrência</button>
+                </form>
+            </div>
+
+            <div class="secao">
+                <h2>Lista de Ocorrências ({{ ocorrencias|length }})</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Quarto</th>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                            <th>Registrado por</th>
+                            <th>Status</th>
+                            {% if usuario.tipo == "admin" %}<th>Ações</th>{% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for o in ocorrencias %}
+                        <tr>
+                            <td>{{ o.data.strftime("%d/%m/%Y") }}</td>
+                            <td>{{ o.quarto.numero if o.quarto else "-" }}</td>
+                            <td>{{ o.tipo|capitalize }}</td>
+                            <td>{{ o.descricao }}</td>
+                            <td>{{ o.usuario.nome if o.usuario else "-" }}</td>
+                            <td><span class="status {{ o.status }}">{{ o.status|capitalize }}</span></td>
+                            {% if usuario.tipo == "admin" %}
+                            <td class="acoes">
+                                {% if o.status == "aberta" %}
+                                <a href="/ocorrencias/resolver/{{ o.id }}">Resolver</a>
+                                {% endif %}
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% else %}
+                        <tr><td class="vazio" colspan="7">Nenhuma ocorrência registrada.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <footer>SIGA - Sistema Integrado de Gerenciamento do Alojamento</footer>
+</body>
+</html>

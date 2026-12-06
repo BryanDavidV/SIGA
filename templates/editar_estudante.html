@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGA - Editar Estudante</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">SIGA <span>|</span> Sistema de Alojamento</div>
+        <div class="usuario">
+            Olá, {{ usuario.nome }}
+            <a href="/logout">Sair</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="menu">
+            <a href="/">Dashboard</a>
+            <a href="/quartos">Quartos</a>
+            <a href="/estudantes" class="ativo">Estudantes</a>
+            <a href="/reservas">Reservas</a>
+            <a href="/ocorrencias">Ocorrências</a>
+            <a href="/historico">Histórico</a>
+            {% if usuario.tipo == "admin" %}<a href="/admins">Admins</a>{% endif %}
+        </nav>
+
+        <main class="conteudo">
+            <h1>Editar Estudante</h1>
+            <p class="subtitulo">Altere os dados do estudante</p>
+
+            <div class="secao">
+                <form action="/estudantes/editar/{{ estudante.id }}" method="post">
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" value="{{ estudante.usuario.nome if estudante.usuario else '' }}" required>
+                        </div>
+                        <div class="campo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" value="{{ estudante.usuario.email if estudante.usuario else '' }}" required>
+                        </div>
+                        <div class="campo">
+                            <label for="matricula">Matrícula</label>
+                            <input type="text" id="matricula" name="matricula" value="{{ estudante.matricula }}" required>
+                        </div>
+                        <div class="campo">
+                            <label for="curso">Curso</label>
+                            <input type="text" id="curso" name="curso" value="{{ estudante.curso }}" required>
+                        </div>
+                        <div class="campo">
+                            <label for="turma">Turma</label>
+                            <input type="text" id="turma" name="turma" value="{{ estudante.turma }}" required>
+                        </div>
+                        <div class="campo">
+                            <label for="telefone">Telefone</label>
+                            <input type="text" id="telefone" name="telefone" value="{{ estudante.telefone or '' }}">
+                        </div>
+                        <div class="campo">
+                            <label for="status">Status</label>
+                            <select id="status" name="status">
+                                <option value="ativo" {% if estudante.usuario and estudante.usuario.status == "ativo" %}selected{% endif %}>Ativo</option>
+                                <option value="inativo" {% if estudante.usuario and estudante.usuario.status == "inativo" %}selected{% endif %}>Inativo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit">Salvar Alterações</button>
+                    <a href="/estudantes" class="btn btn-secundario" style="margin-left: 10px; display: inline-block; text-decoration: none;">Cancelar</a>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <footer>SIGA - Sistema Integrado de Gerenciamento do Alojamento</footer>
+</body>
+</html>
